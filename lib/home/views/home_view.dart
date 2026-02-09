@@ -1,12 +1,9 @@
 import 'package:ass7/home/views/widgets/food_item.dart';
 import 'package:ass7/home/views/widgets/offer_slider.dart';
 import 'package:flutter/material.dart';
-
 import 'models/item_model.dart';
-
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,19 +22,6 @@ class HomeView extends StatelessWidget {
         actions: const [
           Icon(Icons.shopping_cart, color: Colors.black, size: 30),
           SizedBox(width: 16),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.white,
-        currentIndex: 0,
-        selectedItemColor: Colors.red,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
-            label: "Cart",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
       body: Padding(
@@ -66,30 +50,22 @@ class HomeView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 50),
-            //offer
             const OfferSlider(),
             const Text(
               "Feature Offer",
               style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
-            Expanded(
-              child: GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.65,
-                children: List.generate(
-                  itemList.length,
-                      (index) => FoodItem(
-                    image: itemList[index].image,
-                    name: itemList[index].name,
-                    description: itemList[index].description,
-                  ),
-                ),
-              ),
-            ),
-
+        Expanded(
+          child: ListView.builder(
+            itemCount: itemList.length,
+            itemBuilder: (context, index) {
+              return FoodTile(
+                 itemModel: itemList[index],
+              );
+            },
+          ),
+        ),
 
           ],
         ),
