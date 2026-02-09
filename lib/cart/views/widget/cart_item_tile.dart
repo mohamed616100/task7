@@ -37,16 +37,17 @@ class _CartItemTileState extends State<CartItemTile> {
       child: ListTile(
         contentPadding: const EdgeInsets.all(8),
 
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(14),
-          child: Image.asset(
-            widget.item.image,
-            width: 65,
-            height: 65,
-            fit: BoxFit.cover,
+        leading: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
           ),
+          child: Image.asset(
+              widget.item.image,
+              width: 65,
+              height: 65,
+              fit: BoxFit.cover,
+            ),
         ),
-
         title: Text(
           widget.item.name,
           style: const TextStyle(
